@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --card: #0f0f14;
+  --card-foreground: #ffffff;
+  --accent: #ff7b00;
+  --accent-foreground: #050505;
+  --muted: #525866;
+  --muted-foreground: #a8afc1;
+  --border: #1a1a24;
+  --input: #0f0f14;
+  --ring: #ff7b00;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: #050505;
+  --foreground: #ffffff;
+  --card: #0f0f14;
+  --card-foreground: #ffffff;
+  --accent: #ff7b00;
+  --accent-foreground: #050505;
+  --muted: #525866;
+  --muted-foreground: #a8afc1;
+  --border: #1a1a24;
+  --input: #0f0f14;
+  --ring: #ff7b00;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@theme inline {
+  --font-sans: "Inter", "Poppins", sans-serif;
+  --font-heading: "Poppins", "Inter", sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", "Poppins", sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Poppins", "Inter", sans-serif;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.glassmorphism {
+  backdrop-filter: blur(16px);
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+}
+
+.glow-cyan {
+  box-shadow: 0 0 30px rgba(255, 123, 0, 0.25);
+}
+
+.glow-cyan-lg {
+  box-shadow: 0 0 50px rgba(255, 123, 0, 0.35);
+}
+
+.glow-cyan-xl {
+  box-shadow: 0 0 80px rgba(255, 123, 0, 0.3);
+}
+
+@keyframes float-ambient {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-40px) translateX(-10px);
+    opacity: 0.3;
+  }
+  75% {
+    transform: translateY(-20px) translateX(-20px);
+    opacity: 0.5;
+  }
+}
+
+.animate-float-ambient {
+  animation: float-ambient 8s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 123, 0, 0.15), transparent);
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.transition-smooth {
+  transition-property: all;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.particle-bg {
+  position: relative;
+}
+
+.particle-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(2px 2px at 20px 30px, rgba(255, 123, 0, 0.1), transparent),
+    radial-gradient(2px 2px at 60px 70px, rgba(255, 123, 0, 0.08), transparent),
+    radial-gradient(1px 1px at 50px 50px, rgba(255, 123, 0, 0.05), transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255, 123, 0, 0.1), transparent),
+    radial-gradient(2px 2px at 90px 10px, rgba(255, 123, 0, 0.07), transparent);
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  pointer-events: none;
+  animation: float-ambient 20s linear infinite;
+}
+
+/* Brand color overrides for existing cyan utility classes */
+:root {
+  --brand-300: #ff9a40;
+  --brand-400: #ff8a1a;
+  --brand-500: #ff7b00;
+  --brand-600: #e06e00;
+}
+
+.text-cyan-300 { color: var(--brand-300) !important; }
+.text-cyan-400 { color: var(--brand-400) !important; }
+
+.border-cyan-400 { border-color: var(--brand-400) !important; }
+.border-cyan-400\/10 { border-color: rgba(255, 123, 0, 0.10) !important; }
+.border-cyan-400\/20 { border-color: rgba(255, 123, 0, 0.20) !important; }
+.border-cyan-400\/50 { border-color: rgba(255, 123, 0, 0.50) !important; }
+
+.bg-cyan-400\/5 { background-color: rgba(255, 123, 0, 0.05) !important; }
+.bg-cyan-400\/10 { background-color: rgba(255, 123, 0, 0.10) !important; }
+
+/* Gradient stop overrides */
+.from-cyan-300 { --tw-gradient-from: var(--brand-300) !important; }
+.via-cyan-400 { --tw-gradient-stops: var(--tw-gradient-from), var(--brand-400), var(--tw-gradient-to, transparent) !important; }
+.to-cyan-400 { --tw-gradient-to: var(--brand-400) !important; }
+.to-cyan-500 { --tw-gradient-to: var(--brand-500) !important; }
+.from-cyan-500 { --tw-gradient-from: var(--brand-500) !important; }
+.to-cyan-600 { --tw-gradient-to: var(--brand-600) !important; }
+
+/* Button text/background quick swaps */
+.text-cyan-400:hover { color: var(--brand-400) !important; }
+.hover\:text-cyan-400:hover { color: var(--brand-400) !important; }
+.hover\:bg-cyan-400\/5:hover { background-color: rgba(255, 123, 0, 0.05) !important; }
+.hover\:bg-cyan-400\/10:hover { background-color: rgba(255, 123, 0, 0.10) !important; }
+.hover\:border-cyan-400\/50:hover { border-color: rgba(255, 123, 0, 0.50) !important; }

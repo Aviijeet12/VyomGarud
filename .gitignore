@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+
+# Env files
+.env*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Vercel / deployment
+.vercel
+
+# Optional: remove large original model if using optimized version only
+# public/models/buster_drone.glb
+
+# GitHub LFS placeholder (uncomment if adopting LFS)
+# *.glb filter=lfs diff=lfs merge=lfs -text
+node_modules
