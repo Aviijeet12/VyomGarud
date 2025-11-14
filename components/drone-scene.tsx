@@ -96,15 +96,32 @@ export function DroneSceneBackground({
   const [show3D, setShow3D] = useState(false)
   const [resolvedModel, setResolvedModel] = useState(modelPath)
   const [isMobile, setIsMobile] = useState(false)
+  const [hadError, setHadError] = useState(false)
 
   // Avoid rendering 3D during SSR / hydrate phase
   useEffect(() => {
+    let cancelled = false
     // Prefer optimized GLB if available, otherwise fallback
     const opt = modelPath.replace(/\.glb$/, "_opt.glb")
-    fetch(opt, { method: "HEAD" })
-      .then((res) => setResolvedModel(res.ok ? opt : modelPath))
-      .catch(() => setResolvedModel(modelPath))
-      .finally(() => setShow3D(true))
+
+    async function chooseModel() {
+      try {
+        const res = await fetch(opt, { method: "HEAD" })
+        if (cancelled) return
+        setResolvedModel(res.ok ? opt : modelPath)
+      } catch {
+        if (cancelled) return
+        setResolvedModel(modelPath)
+      } finally {
+        if (!cancelled) setShow3D(true)
+      }
+    }
+
+    chooseModel()
+
+    return () => {
+      cancelled = true
+    }
   }, [modelPath])
 
   // Detect mobile to reduce DPR and skip environment
@@ -117,7 +134,7 @@ export function DroneSceneBackground({
 
   return (
     <div className="absolute inset-0 z-0" aria-hidden="true">
-      {show3D ? (
+      {show3D && !hadError ? (
         <Canvas
           dpr={isMobile ? [1, 1.1] : [1, 1.25]}
           gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
@@ -129,7 +146,13 @@ export function DroneSceneBackground({
         >
           <Suspense fallback={null}>
             <Bounds fit clip observe margin={1.2}>
-              <DroneModel modelPath={resolvedModel} scale={scale} position={position} autoRotateSpeed={autoRotateSpeed} respectReducedMotion />
+              <DroneModel
+                modelPath={resolvedModel}
+                scale={scale}
+                position={position}
+                autoRotateSpeed={autoRotateSpeed}
+                respectReducedMotion
+              />
             </Bounds>
             {!isMobile && <Environment preset="studio" />}
             <Preload all />
@@ -141,7 +164,9 @@ export function DroneSceneBackground({
           {/* <fog attach="fog" args={["#0d0d10", 10, 25]} /> */}
         </Canvas>
       ) : (
-        <div className="w-full h-full bg-background" />
+        <div className="w-full h-full bg-gradient-to-b from-orange-950 via-black to-black flex items-center justify-center">
+          <span className="text-xs text-orange-300/80">3D background loading…</span>
+        </div>
       )}
       {/* Gradient overlay to maintain readability */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/40 via-background/10 to-background/70" />
